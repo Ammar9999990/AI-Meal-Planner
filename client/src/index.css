@@ -1,0 +1,132 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    @apply box-border;
+  }
+  body {
+    @apply bg-gray-950 text-gray-100 font-sans antialiased;
+    background-image: 
+      radial-gradient(ellipse at 20% 50%, rgba(22, 163, 74, 0.08) 0%, transparent 50%),
+      radial-gradient(ellipse at 80% 20%, rgba(16, 185, 129, 0.06) 0%, transparent 50%);
+    min-height: 100vh;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-display;
+  }
+}
+
+@layer components {
+  /* Glass card */
+  .glass-card {
+    @apply bg-gray-900/60 backdrop-blur-md border border-gray-800/50 rounded-2xl;
+  }
+
+  /* Premium button */
+  .btn-primary {
+    @apply bg-gradient-to-r from-green-500 to-emerald-500 text-white font-semibold px-6 py-3 rounded-xl transition-all duration-200 shadow-lg;
+    box-shadow: 0 10px 15px -3px rgba(22,163,74,0.3);
+  }
+  .btn-primary:hover {
+    @apply from-green-400 to-emerald-400 -translate-y-0.5;
+    box-shadow: 0 10px 15px -3px rgba(22,163,74,0.4);
+  }
+  .btn-primary:disabled {
+    @apply opacity-50 cursor-not-allowed translate-y-0;
+  }
+
+  .btn-secondary {
+    @apply bg-gray-800/70 text-gray-200 font-medium px-5 py-2.5 rounded-xl border border-gray-700 transition-all duration-200;
+  }
+  .btn-secondary:hover {
+    @apply bg-gray-700/70 border-gray-600;
+  }
+
+  .btn-outline {
+    @apply border border-green-500/50 text-green-400 font-medium px-5 py-2.5 rounded-xl transition-all duration-200;
+  }
+  .btn-outline:hover {
+    @apply bg-green-500/10 border-green-400;
+  }
+
+  /* Form inputs */
+  .input-field {
+    @apply w-full bg-gray-800/60 border border-gray-700/60 rounded-xl px-4 py-3 text-gray-100
+           placeholder-gray-500 focus:outline-none focus:border-green-500/60 focus:bg-gray-800/80
+           transition-all duration-200 text-sm;
+  }
+
+  .label {
+    @apply text-sm font-medium text-gray-300 mb-1.5 block;
+  }
+
+  /* Tag / pill */
+  .tag {
+    @apply inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium
+           bg-gray-800 border border-gray-700 text-gray-300;
+  }
+
+  .tag-green {
+    @apply inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-green-900/40 border border-green-700/50 text-green-300;
+  }
+
+  .tag-red {
+    @apply inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-red-900/40 border border-red-700/50 text-red-300;
+  }
+
+  /* Progress bar */
+  .progress-bar {
+    @apply h-2 rounded-full bg-gray-700 overflow-hidden;
+  }
+
+  .progress-fill {
+    @apply h-full rounded-full transition-all duration-700 ease-out;
+  }
+
+  /* Meal card */
+  .meal-card {
+    @apply glass-card p-4 hover:border-green-800/50 hover:bg-gray-900/80 transition-all duration-200 cursor-pointer;
+  }
+
+  /* Section header */
+  .section-title {
+    @apply text-2xl font-display font-bold text-white;
+  }
+
+  /* Shimmer skeleton */
+  .skeleton {
+    @apply rounded-xl animate-shimmer;
+    background: linear-gradient(90deg, #1f2937 25%, #374151 50%, #1f2937 75%);
+    background-size: 200% 100%;
+  }
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #111827;
+}
+::-webkit-scrollbar-thumb {
+  background: #374151;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #4b5563;
+}
+
+/* Custom range input */
+input[type="range"] {
+  @apply accent-green-500;
+}
+
+/* Checkbox */
+input[type="checkbox"] {
+  @apply accent-green-500;
+}
